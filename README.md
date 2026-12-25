@@ -111,6 +111,8 @@ Keep the admin key in a password manager. Put the hash into `catalyst-config.jso
 
 ### 4. Deploy
 
+The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
+
 ```bash
 npm install -g zcatalyst-cli
 catalyst login
