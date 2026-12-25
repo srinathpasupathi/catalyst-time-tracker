@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "targets": ["time_api"],
+    "ignore": [],
+    "source": "functions"
+  }
+}

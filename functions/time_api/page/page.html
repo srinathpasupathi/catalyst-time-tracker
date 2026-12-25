@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time tracker</title>
+<style>/*style*/</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Time tracker</h1>
+  <p id="who" class="row" hidden><span id="name"></span> <button id="forget" type="button" class="plain">Forget my key</button></p>
+</header>
+<main>
+  <p id="notice" role="status"></p>
+
+  <form id="key-form" hidden>
+    <label>Your access key
+      <input name="key" type="password" autocomplete="off" required>
+    </label>
+    <p class="small">You get the key from whoever runs this page. It stays in this browser tab until you close it.</p>
+    <button>Open</button>
+  </form>
+
+  <div id="app" hidden>
+    <section class="panel" aria-labelledby="timer-title">
+      <h2 id="timer-title">Timer</h2>
+      <div id="running" hidden>
+        <p id="elapsed" class="big"></p>
+        <p id="running-text"></p>
+        <div class="row"><button id="stop" type="button">Stop</button> <button id="discard" type="button" class="plain">Discard</button></div>
+      </div>
+      <form id="start-form" hidden>
+        <label>Project <select name="project" class="projects"></select></label>
+        <label>Note (optional) <input name="note" maxlength="300" autocomplete="off"></label>
+        <button>Start</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="week-title">
+      <h2 id="week-title"></h2>
+      <div class="row"><button id="previous" type="button" class="plain">Previous</button> <button id="this-week" type="button" class="plain">This week</button> <button id="next" type="button" class="plain">Next</button></div>
+      <div id="sheet"></div>
+      <div id="week-actions" class="row"></div>
+    </section>
+
+    <details id="hand">
+      <summary>Enter time by hand</summary>
+      <form id="entry-form">
+        <label>Project <select name="project" class="projects"></select></label>
+        <label>Day <input name="day" type="date" required></label>
+        <div class="pair">
+          <label>From <input name="from" type="time" required></label>
+          <label>To <input name="to" type="time" required></label>
+        </div>
+        <label id="fromPass" hidden>The clocks went back. Which start do you mean?
+          <select name="fromPass"><option value="">Choose</option><option value="first">the first time</option><option value="second">the second time, one change later</option></select>
+        </label>
+        <label id="toPass" hidden>The clocks went back. Which end do you mean?
+          <select name="toPass"><option value="">Choose</option><option value="first">the first time</option><option value="second">the second time, one change later</option></select>
+        </label>
+        <label>Note (optional) <input name="note" maxlength="300" autocomplete="off"></label>
+        <p class="small">00:00 as the end means midnight at the end of that day.</p>
+        <div class="row"><button id="save-entry">Add</button> <button id="cancel-edit" type="button" class="plain" hidden>Cancel</button></div>
+      </form>
+    </details>
+
+    <section id="manager" hidden>
+      <h2>Waiting for approval</h2>
+      <ul id="waiting" class="list"></ul>
+      <h2>Team this week</h2>
+      <ul id="people" class="list"></ul>
+      <div id="other" class="panel" hidden></div>
+
+      <h2>Hours for an invoice</h2>
+      <form id="invoice-form">
+        <label>Project <select name="project" id="invoice-project"></select></label>
+        <div class="pair">
+          <label>From <input name="from" type="date" required></label>
+          <label>To <input name="to" type="date" required></label>
+        </div>
+        <button>Show</button>
+      </form>
+      <div id="invoice"></div>
+    </section>
+  </div>
+</main>
+<script>/*script*/</script>
+</body>
+</html>

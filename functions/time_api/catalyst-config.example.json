@@ -1,0 +1,13 @@
+{
+  "deployment": {
+    "name": "time_api",
+    "stack": "node24",
+    "type": "advancedio",
+    "env_variables": {
+      "ADMIN_KEY_HASH": "put the hash from npm run key here"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
+}

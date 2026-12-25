@@ -1,0 +1,15 @@
+{
+  "name": "catalyst-time-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Time tracker for a small team on Catalyst by Zoho",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "npm ci --prefix functions/time_api",
+    "key": "node dev/key.js",
+    "dev": "node dev/server.js",
+    "race": "node dev/race.js",
+    "test": "node --test --test-timeout=30000"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Example Team",
+  "rounding": { "minutes": 15, "mode": "nearest" },
+  "projects": [
+    { "id": "website", "name": "Website for Example Ltd", "active": true },
+    { "id": "support", "name": "Support", "active": true },
+    { "id": "internal", "name": "Internal", "active": true }
+  ]
+}
