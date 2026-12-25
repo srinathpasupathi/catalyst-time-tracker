@@ -35,7 +35,7 @@ Time tracker on Catalyst by Zoho. One Advanced I/O function that also serves the
 - A missing table and a missing row both give `INVALID_ID`. Do not read it as "not found".
 - A conditional UPDATE is not a lock. Use an insert into a unique column.
 - ZCQL `=` ignores upper and lower case, unique columns do not. IDs are lower case only for that reason.
-- `LIMIT offset,count` counts from 1 and gives at most 300 rows. A WHERE has at most five conditions. ROWID order is not insertion order.
+- `LIMIT offset,count` counts from 1 and gives at most 300 rows by default. A WHERE has at most five conditions by default. ROWID order is not insertion order.
 - ZCQL has no bind parameters here. Only checked values may go into a query, see `store.js`.
 
 ## Do not change
@@ -49,3 +49,7 @@ Time tracker on Catalyst by Zoho. One Advanced I/O function that also serves the
 - Never add 24 hours to get the next day. Use `addDays` and `startOfDay`.
 - Do not claim a live test in README.md or RESULTS.md unless it ran on a live project.
 - Keep the warning in README "Export for an invoice": the CSV does not say which weeks are missing.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).

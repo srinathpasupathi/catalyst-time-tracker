@@ -267,13 +267,17 @@ An access key is a password that you made for someone. Whoever has it is that pe
 - **Many changes for one person at the same second** can end with 503 `busy`. Trying again is safe.
 - **The key stays in `sessionStorage`** until the tab is closed. The app sets no cookies of its own, but Catalyst adds a technical one.
 - **An export covers at most 62 days.**
-- **`LIMIT` counts from 1 in ZCQL.** `LIMIT 1,300` gives the first 300 rows, and 300 is the most you get. The function reads page by page.
+- **`LIMIT` counts from 1 in ZCQL.** `LIMIT 1,300` gives the first 300 rows, and 300 is the most you get by default. The function reads page by page.
 - **`new Datastore(app)`, always with the app.** Always pass the app to the service class, so calls run with the scope you chose. A test checks it.
 - **A deploy replaces the environment variables** with the ones in `catalyst-config.json`. Change them there, not only in the console.
 
 ## When not to use this
 
 If you need budgets, hourly rates, invoices, a phone app or payroll, use a finished product such as [Zoho Projects](https://www.zoho.com/projects/) or [Zoho Invoice](https://www.zoho.com/invoice/). This example does not know the law on working hours, breaks or overtime. Use it when you want a small tracker you can change, or a pattern for records that must not change after an approval.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 
